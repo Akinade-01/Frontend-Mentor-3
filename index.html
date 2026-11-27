@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testing</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header id="main-head">
+    <a class="brand" href="#" aria-label="Weather Now home">
+      <img src="images/logo.svg" alt="Weather Now">
+    </a>
+
+    <div class="units-picker">
+      <button class="units-control" id="units-toggle" type="button" aria-expanded="false" aria-controls="units-menu">
+        <img src="images/icon-units.svg" alt="" width="16px" height="16px">
+        <span>Units</span>
+        <img src="images/icon-dropdown.svg" alt="Dropdown Image" width="14px" height="14px">
+      </button>
+      <div class="units-menu" id="units-menu" hidden>
+        <div class="unit-group">
+          <p>Temperature</p>
+          <button type="button" data-unit="temperature" data-value="celsius">Celsius (°C)</button>
+          <button type="button" data-unit="temperature" data-value="fahrenheit">Fahrenheit (°F)</button>
+        </div>
+        <div class="unit-group">
+          <p>Wind speed</p>
+          <button type="button" data-unit="wind" data-value="kmh">Kilometers per hour (km/h)</button>
+          <button type="button" data-unit="wind" data-value="mph">Miles per hour (mph)</button>
+        </div>
+        <div class="unit-group">
+          <p>Precipitation</p>
+          <button type="button" data-unit="precipitation" data-value="mm">Millimeters (mm)</button>
+          <button type="button" data-unit="precipitation" data-value="in">Inches (in)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <h1 class="headers-question">How's the sky looking today?</h1>
+
+  <form class="search-area" id="search-form">
+    <div class="headers-wrap">
+      <label class="search-input-wrap" for="input-container">
+        <img src="images/icon-search.svg" alt="" width="18px" height="18px">
+        <input type="search" id="input-container" placeholder="Search for a place..." autocomplete="off" aria-autocomplete="list" aria-controls="location-suggestions">
+      </label>
+      <button id="button-container" type="submit">Search</button>
+      <div class="suggestions" id="location-suggestions" role="listbox" hidden></div>
+    </div>
+    <p id="status-message" role="status" aria-live="polite"></p>
+  </form>
+
+  <main>
+    <section id="left-box" aria-label="Current weather and daily forecast">
+      <section id="nature-box" aria-label="Current weather">
+        <h2 id="country">Berlin, Germany</h2>
+        <p id="weather-date">Tuesday, Aug 5, 2025</p>
+        <img id="weather-icon" src="images/icon-sunny.webp" alt="Sunny" width="76" height="76">
+        <p class="current-temperature" id="current-temperature">20°C</p>
+      </section>
+
+      <section id="atmosphere-cont" aria-label="Weather details">
+        <div class="atmosphere-container">Feels like <span class="bolden-content">18°C</span></div>
+        <div class="atmosphere-container">Humidity <span class="bolden-content">46%</span></div>
+        <div class="atmosphere-container">Wind <span class="bolden-content">14 km/h</span></div>
+        <div class="atmosphere-container">Precipitation <span class="bolden-content">0 mm</span></div>
+      </section>
+
+      <section id="forecast-container" aria-label="7-day forecast">
+        <h2 class="section-title">Daily forecast</h2>
+        <div class="forecast-card"><span>Tue</span><img src="images/icon-rain.webp" alt="Rain"><span>20°C</span><span class="last-temperature">14°</span></div>
+        <div class="forecast-card"><span>Wed</span><img src="images/icon-drizzle.webp" alt="Drizzle"><span>21°C</span><span class="last-temperature">15°</span></div>
+        <div class="forecast-card"><span>Thu</span><img src="images/icon-sunny.webp" alt="Sunny"><span>24°C</span><span class="last-temperature">14°</span></div>
+        <div class="forecast-card"><span>Fri</span><img src="images/icon-partly-cloudy.webp" alt="Partly cloudy"><span>25°C</span><span class="last-temperature">13°</span></div>
+        <div class="forecast-card"><span>Sat</span><img src="images/icon-storm.webp" alt="Storm"><span>21°C</span><span class="last-temperature">15°</span></div>
+        <div class="forecast-card"><span>Sun</span><img src="images/icon-snow.webp" alt="Snow"><span>25°C</span><span class="last-temperature">16°</span></div>
+        <div class="forecast-card"><span>Mon</span><img src="images/icon-fog.webp" alt="Fog"><span>24°C</span><span class="last-temperature">15°</span></div>
+      </section>
+    </section>
+
+    <section id="right-box" aria-label="Hourly forecast">
+      <div class="hourly-header">
+        <h2>Hourly forecast</h2>
+        <div class="day-picker">
+          <button id="day-toggle" type="button" aria-expanded="false" aria-controls="day-menu">
+            <span id="selected-day-label">Tuesday</span>
+            <img src="images/icon-dropdown.svg" alt="" width="14" height="14">
+          </button>
+          <div class="day-menu" id="day-menu" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div id="hourly-list">
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-overcast.webp" alt=""><span>3 PM</span></div><span>20°C</span>
+      </div>
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-partly-cloudy.webp" alt=""><span>4 PM</span></div><span>20°C</span>
+      </div>
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-sunny.webp" alt=""><span>5 PM</span></div><span>20°C</span>
+      </div>
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-overcast.webp" alt=""><span>6 PM</span></div><span>19°C</span>
+      </div>
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-snow.webp" alt=""><span>7 PM</span></div><span>18°C</span>
+      </div>
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-fog.webp" alt=""><span>8 PM</span></div><span>18°C</span>
+      </div>
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-snow.webp" alt=""><span>9 PM</span></div><span>17°C</span>
+      </div>
+        <div class="hourly-row"><div class="nature-time"><img src="images/icon-overcast.webp" alt=""><span>10 PM</span></div><span>17°C</span>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
